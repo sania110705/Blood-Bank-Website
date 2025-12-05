@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login / Register</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html,
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f0f10;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px
+        }
+
+        .auth {
+            background: #0b0b0c;
+            padding: 24px;
+            border-radius: 12px;
+            width: 340px
+        }
+
+        h2 {
+            color: crimson;
+            text-align: center;
+            margin-bottom: 12px
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        input,
+        select,
+        button {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: #141414;
+            color: #fff
+        }
+
+        button {
+            background: crimson;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .note {
+            color: #bbb;
+            text-align: center;
+            margin-top: 8px;
+            font-size: 13px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth">
+        <h2 id="formTitle">Login</h2>
+        <form id="authForm">
+            <input id="email" type="email" placeholder="Email" required />
+            <input id="password" type="password" placeholder="Password" required />
+            <select id="role" required>
+                <option value="donor">Donor</option>
+                <option value="requester">Requester</option>
+            </select>
+            <button id="submitBtn" type="submit">Login</button>
+            <button type="button" id="toggleBtn">Switch to Register</button>
+        </form>
+        <div class="note">This demo stores data in localStorage for development/testing only.</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Blood Bank | Save Lives</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html,
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f0f10;
+            color: #fff;
+            min-height: 100vh
+        }
+
+        body {
+            padding: 20px
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 220px;
+            background: #0b0b0c;
+            padding-top: 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1000
+        }
+
+        .logo {
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 18px
+        }
+
+        .sidebar ul {
+            list-style: none;
+            width: 100%;
+            padding: 0
+        }
+
+        .sidebar ul li a {
+            display: block;
+            padding: 12px 18px;
+            color: #fff;
+            text-decoration: none;
+            transition: .15s
+        }
+
+        .sidebar ul li a:hover {
+            background: crimson
+        }
+
+        @media(min-width:769px) {
+            body {
+                margin-left: 220px
+            }
+        }
+
+        .hero {
+            height: 52vh;
+            background: #181818;
+            border-radius: 12px;
+            margin: 12px 0 24px;
+            padding: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero-content {
+            text-align: center
+        }
+
+        .hero h1 {
+            font-size: 1.9rem;
+            color: #fff
+        }
+
+        .hero p {
+            color: #ddd;
+            margin-top: 8px
+        }
+
+        .blood-chart-section {
+            background: #080808;
+            padding: 28px;
+            border-radius: 10px
+        }
+
+        .blood-chart {
+            width: 100%;
+            max-width: 900px;
+            margin: 8px auto;
+            border-collapse: collapse
+        }
+
+        .blood-chart th,
+        .blood-chart td {
+            padding: 10px;
+            border: 1px solid #333;
+            text-align: center
+        }
+
+        .blood-chart th {
+            background: #111;
+            color: crimson
+        }
+
+        .blood-chart td {
+            background: #0c0c0d
+        }
+
+        #userInfo {
+            color: crimson;
+            text-align: center;
+            margin-top: 10px
+        }
+
+        @media(max-width:768px) {
+            .hero {
+                height: 36vh;
+                padding: 14px
+            }
+
+            body {
+                padding: 12px;
+                margin-left: 0
+            }
+
+            .sidebar {
+                transform: translateX(-100%)
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="sidebar">
+        <div class="logo">🩸 Blood Bank</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="donate.html" id="donateLink">Donate</a></li>
+            <li><a href="request.html" id="requestLink">Request</a></li>
+            <li><a href="view.html">View Data</a></li>
+            <li id="loginLink"><a href="login.html">Login</a></li>
+            <li id="logoutLink" style="display:none"><a href="#" onclick="logout()">Logout</a></li>
+        </ul>
+        <div id="userInfo"></div>
+    </nav>
+
+    <section class="hero" id="heroSection">
+        <div class="hero-content">
+            <h1 id="heroTitle">Donate Blood. Save Lives.</h1>
+            <p>Be the reason someone lives another day.</p>
+        </div>
+    </section>
+
+    <section class="blood-chart-section">
+        <h2 style="text-align:center;margin-bottom:12px">Blood Group Compatibility</h2>
+        <div style="overflow:auto">
+            <table class="blood-chart" aria-label="blood compatibility table">
+                <thead>
+                    <tr>
+                        <th>Blood Group</th>
+                        <th>Can Donate To</th>
+                        <th>Can Receive From</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>A+</td>
+                        <td>A+, AB+</td>
+                        <td>A+, A-, O+, O-</td>
+                    </tr>
+                    <tr>
+                        <td>A-</td>
+                        <td>A+, A-, AB+, AB-</td>
+                        <td>A-, O-</td>
+                    </tr>
+                    <tr>
+                        <td>B+</td>
+                        <td>B+, AB+</td>
+                        <td>B+, B-, O+, O-</td>
+                    </tr>
+                    <tr>
+                        <td>B-</td>
+                        <td>B+, B-, AB+, AB-</td>
+                        <td>B-, O-</td>
+                    </tr>
+                    <tr>
+                        <td>AB+</td>
+                        <td>AB+</td>
+                        <td>All Groups</td>
+                    </tr>
+                    <tr>
+                        <td>AB-</td>
+                        <td>AB+, AB-</td>
+                        <td>AB-, A-, B-, O-</td>
+                    </tr>
+                    <tr>
+                        <td>O+</td>
+                        <td>O+, A+, B+, AB+</td>
+                        <td>O+, O-</td>
+                    </tr>
+                    <tr>
+                        <td>O-</td>
+                        <td>All Groups</td>
+                        <td>O-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

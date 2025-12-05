@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>View Data — Blood Bank</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #0f0f10;
+      color: #fff;
+      min-height: 100vh
+    }
+
+    body {
+      padding: 20px
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 220px;
+      background: #0b0b0c;
+      padding-top: 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 1000
+    }
+
+    .logo {
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 18px
+    }
+
+    @media(min-width:769px) {
+      body {
+        margin-left: 220px
+      }
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 12px auto;
+      padding: 22px;
+      background: #0b0b0c;
+      border-radius: 12px
+    }
+
+    #userInfo {
+      color: crimson;
+      text-align: center;
+      margin-bottom: 12px
+    }
+
+    .back-btn {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: crimson;
+      color: #fff;
+      text-decoration: none;
+      margin-bottom: 16px
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 12px
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      background: #141414;
+      color: #fff;
+      width: 80%;
+      max-width: 420px;
+      display: block;
+      margin: 10px auto
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px
+    }
+
+    th,
+    td {
+      padding: 10px;
+      border: 1px solid #333;
+      text-align: center
+    }
+
+    th {
+      background: #0f0f10;
+      color: crimson
+    }
+
+    td {
+      background: #111
+    }
+
+    .delete-btn {
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: crimson;
+      border: none;
+      color: #fff;
+      cursor: pointer
+    }
+
+    .delete-btn:hover {
+      background: #b21020
+    }
+
+    @media(max-width:768px) {
+      body {
+        padding: 12px;
+        margin-left: 0
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="sidebar">
+    <div class="logo">🩸 Blood Bank</div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="donate.html">Donate</a></li>
+      <li><a href="request.html">Request</a></li>
+      <li><a href="view.html">View Data</a></li>
+      <li id="loginLink"><a href="login.html">Login</a></li>
+      <li id="logoutLink" style="display:none"><a href="#" onclick="logout()">Logout</a></li>
+    </ul>
+    <div id="userInfo"></div>
+  </nav>
+
+  <div class="container">
+    <a class="back-btn" href="index.html">← Back to Home</a>
+
+    <h2>All Donors</h2>
+    <input id="donorSearch" type="text" placeholder="Search Donors by Name or Blood Group" />
+    <table id="donorTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Blood Group</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>All Blood Requests</h2>
+    <input id="requestSearch" type="text" placeholder="Search Requests by Name or Blood Group" />
+    <table id="requestTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>Blood Group</th>
+          <th>Hospital</th>
+          <th>Date</th>
+          <th>Message</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
